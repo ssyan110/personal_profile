@@ -101,6 +101,7 @@ main {
   padding: 16px 18px;
   border-radius: 999px;
   margin-bottom: 22px;
+  animation: float-in 720ms ease both;
 }
 
 .brand-lockup {
@@ -161,6 +162,7 @@ dt {
   gap: 28px;
   padding: 34px;
   border-radius: 36px;
+  animation: float-in 860ms ease both;
 }
 
 .hero-copy h1,
@@ -323,6 +325,7 @@ dd {
 
 .metric-card {
   padding: 24px;
+  animation: rise-in 700ms ease both;
 }
 
 .metric-card strong {
@@ -360,18 +363,12 @@ dd {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.project-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px;
-  min-height: 300px;
-}
-
 .project-heading h3,
 .narrative-card h3,
 .capability-card h3,
-.timeline-card h3 {
+.timeline-card h3,
+.skill-card h3,
+.resume-accordion h3 {
   margin: 8px 0 0;
   font-size: 1.35rem;
   letter-spacing: -0.03em;
@@ -381,7 +378,8 @@ dd {
 .narrative-card p,
 .capability-card p,
 .timeline-card p,
-.contact-panel p {
+.contact-panel p,
+.skill-card p {
   margin: 0;
   line-height: 1.75;
 }
@@ -425,8 +423,13 @@ dd {
 .narrative-card,
 .capability-card,
 .timeline-card,
-.contact-panel {
+.contact-panel,
+.skill-card {
   padding: 24px;
+}
+
+.animated-card {
+  animation: rise-in 760ms ease both;
 }
 
 .highlight-list {
@@ -452,12 +455,127 @@ dd {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.timeline-card span {
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill-card > span,
+.timeline-card span,
+.resume-accordion span,
+.callout-block span {
   display: inline-block;
   margin-bottom: 14px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.achievement-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -35% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 229, 255, 0.2), transparent 64%);
+  filter: blur(10px);
+}
+
+.callout-block {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.accordion-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.resume-accordion {
+  border-radius: 28px;
+  overflow: hidden;
+  animation: rise-in 780ms ease both;
+}
+
+.resume-accordion summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  list-style: none;
+  cursor: pointer;
+  padding: 24px;
+}
+
+.resume-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-heading span,
+.accordion-meta em {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.accordion-heading p,
+.accordion-meta strong {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.accordion-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.resume-accordion[open] .accordion-meta em {
+  color: var(--accent-strong);
+}
+
+.accordion-body {
+  padding: 0 24px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.accordion-body > p {
+  margin: 18px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.resume-list {
+  margin: 18px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.resume-list li + li {
+  margin-top: 10px;
+}
+
+.compact-list {
+  margin-top: 16px;
+}
+
+.timeline-card span {
+  margin-bottom: 10px;
 }
 
 .contact-panel {
@@ -465,13 +583,36 @@ dd {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
+  animation: rise-in 820ms ease both;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 1024px) {
   .hero,
   .focus-grid,
   .metrics-grid,
-  .project-grid,
+  .skills-layout,
   .timeline,
   .contact-panel {
     grid-template-columns: 1fr;
@@ -520,7 +661,17 @@ dd {
   .narrative-card,
   .capability-card,
   .timeline-card,
-  .contact-panel {
+  .contact-panel,
+  .skill-card,
+  .resume-accordion {
     border-radius: 24px;
+  }
+
+  .resume-accordion summary {
+    grid-template-columns: 1fr;
+  }
+
+  .accordion-meta {
+    align-items: flex-start;
   }
 }

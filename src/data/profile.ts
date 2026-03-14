@@ -3,24 +3,19 @@ export type Metric = {
   label: string;
 };
 
-export type Capability = {
-  title: string;
-  description: string;
-};
-
-export type Project = {
-  title: string;
-  year: string;
-  description: string;
-  stack: string[];
-  outcome: string;
-  href?: string;
-};
-
-export type TimelineItem = {
+export type ExperienceItem = {
+  company: string;
+  role: string;
   period: string;
-  title: string;
-  description: string;
+  location: string;
+  summary: string;
+  bullets: string[];
+};
+
+export type EducationItem = {
+  institution: string;
+  credential: string;
+  period: string;
 };
 
 export type ContactLink = {
@@ -29,99 +24,165 @@ export type ContactLink = {
 };
 
 export const profile = {
-  name: "Shih Siang Yan",
-  role: "Product-Focused Software Engineer",
+  name: "Adam Yan",
+  role: "AI Transformation Lead | Machine Learning, Data Science, Marketing & Branding",
   location: "Ho Chi Minh City, Vietnam",
+  phone: "+84 582 414 660",
   email: "ssyan110@gmail.com",
-  availability: "Available for selected freelance and product collaborations",
+  linkedin: "https://www.linkedin.com/in/adam-yan-7716b84b",
+  availability: "Open to strategic AI, data, and growth-focused opportunities",
   intro:
-    "I design and build polished digital products with a strong bias for clarity, fast iteration, and premium user experience. My work sits at the intersection of frontend craft, structured data, and pragmatic product execution.",
+    "I lead AI transformation initiatives that move beyond experimentation into measurable business outcomes. My work combines data science, machine learning, Python development, and years of hands-on digital marketing execution.",
   summary:
-    "Recent projects span financial tooling, travel planning, education platforms, and Chinese-learning products. I care about interfaces that feel deliberate, reliable systems behind them, and shipping work that is useful on day one.",
+    "With more than five years in marketing and branding and a recent transition into AI leadership, I bridge technical implementation with commercial impact across marketing, sales, and operations.",
   metrics: [
-    { value: "4+", label: "Shipped product directions across finance, travel, education, and language learning" },
-    { value: "3", label: "Core disciplines blended in delivery: interface design, application engineering, product thinking" },
-    { value: "24/7", label: "Bias toward maintainable builds, responsive layouts, and production-ready structure" },
+    { value: "5+ years", label: "Digital marketing, branding, and business growth experience" },
+    { value: "60+", label: "Monthly leads consistently generated in education and content-driven channels" },
+    { value: "120k", label: "Organic YouTube audience built through sustained content strategy" },
+    { value: "AI + Growth", label: "Technical execution aligned to revenue, efficiency, and stakeholder outcomes" },
   ] satisfies Metric[],
-  capabilities: [
-    {
-      title: "Frontend Systems",
-      description:
-        "Responsive React interfaces, reusable component structures, and visual systems that aim for premium feel without bloated complexity.",
-    },
-    {
-      title: "Product Engineering",
-      description:
-        "Turning fuzzy product ideas into structured flows, data models, and deliverable software with clear next steps for iteration.",
-    },
-    {
-      title: "Domain Translation",
-      description:
-        "Bridging technical builds with real user contexts in investment tracking, bilingual education, travel planning, and learning tools.",
-    },
-  ] satisfies Capability[],
-  highlights: [
-    "Liquid-glass inspired visual execution with strong mobile and desktop responsiveness",
-    "Comfortable shaping projects from concept to deployable product",
-    "Focus on useful interfaces, clean information architecture, and maintainable codebases",
+  coreFocus: [
+    "AI transformation strategy and execution",
+    "Machine learning, data pipelines, and model delivery",
+    "Python-based chatbot and automation systems",
+    "Marketing analytics, branding, and content growth",
   ],
-  projects: [
+  topSkills: [
+    "Data Science",
+    "Sentiment Analysis",
+    "Natural Language Processing (NLP)",
+    "Python",
+    "OpenAI",
+    "LangChain",
+    "Hugging Face",
+    "spaCy",
+    "NLTK",
+    "Rasa",
+    "Forecasting",
+    "Lead Scoring",
+    "Workflow Automation",
+  ],
+  languages: [
+    "Vietnamese - Professional working",
+    "Mandarin - Native or bilingual",
+    "Taiwanese - Native or bilingual",
+    "English - Full professional",
+    "Japanese - Elementary",
+    "Spanish - Limited working",
+  ],
+  certifications: [
+    "Fundamentals of Python",
+    "Data Manipulation and Visualization with Python",
+    "Building a Personalized Chatbot with OpenAI and LangChain",
+    "Data Pre-processing and Analysis",
+  ],
+  publication:
+    "Virtual Competence and Collaborative Online Team Performance: the Backpackers’ Perspective",
+  experiences: [
     {
-      title: "Investment Tracker",
-      year: "2025",
-      description:
-        "A professional personal investment tracking system with portfolio analytics, ledger integrity, and a premium mobile-first interface.",
-      stack: ["React", "TypeScript", "Vite", "Supabase"],
-      outcome: "Built around structured accounting logic, glassmorphism UI, and production-minded data flows.",
-      href: "https://github.com/ssyan110/investment-tracker",
+      company: "Phu Bao Group",
+      role: "AI Transformation Lead",
+      period: "July 2025 - Present",
+      location: "Ho Chi Minh City, Vietnam",
+      summary:
+        "Leading company-wide AI initiatives across marketing, sales, and operations with direct ownership of planning, implementation, adoption, and impact tracking.",
+      bullets: [
+        "Own AI transformation planning, execution, and scaling from strategy to measurable business outcomes.",
+        "Align executives, functional heads, and project teams around goals, KPIs, deliverables, kickoffs, and training.",
+        "Analyze business problems and build machine learning solutions across classification, regression, and forecasting use cases.",
+        "Turn messy real-world data into usable features, datasets, and pipelines for model development.",
+        "Develop robust Python solutions and AI chatbots using tools such as LangChain, Hugging Face, OpenAI, NLTK, spaCy, and Rasa.",
+        "Integrate AI systems with APIs, CRM workflows, and messaging platforms including Zalo, Facebook, and Shopee.",
+        "Oversee deployment of AI tools for content automation, dashboards, influencer analytics, B2B lead scoring, demand forecasting, and workflow automation.",
+        "Drive AI-first change management through upskilling, adoption support, KPI reporting, and risk management.",
+        "Ensure data quality, privacy, and compliance with best practices including Nghi dinh 13/2023.",
+      ],
     },
     {
-      title: "Ho Chi Minh Trip Planner",
-      year: "2025",
-      description:
-        "A travel planning experience organizing itinerary details, maps, and city exploration into a clear, usable companion.",
-      stack: ["React", "Vite", "Responsive UI"],
-      outcome: "Focused on practical information architecture for fast scanning and smooth on-the-go usage.",
+      company: "Tiếng Hoa HAHA",
+      role: "Marketing Manager cum Chinese Teacher",
+      period: "October 2019 - Present",
+      location: "Vietnam",
+      summary:
+        "Built audience growth and lead generation engines around organic content, social strategy, and language education.",
+      bullets: [
+        "Analyze social media insights and continuously adjust content strategy to attract qualified leads and customers.",
+        "Consistently generate more than 60 leads per month.",
+        "Built organic reach across major channels: 120k potential clients on YouTube, 85k on Facebook, 21k on Instagram, and 116k on TikTok.",
+      ],
     },
     {
-      title: "VNFT Speaking Test",
-      year: "2025",
-      description:
-        "An AI-assisted application workflow for speaking-test experiences, structured for fast setup and guided user interaction.",
-      stack: ["Web App", "AI Studio", "JavaScript"],
-      outcome: "Designed to reduce friction in setup while keeping the user journey understandable and direct.",
+      company: "JBA - Journey Beyond Asia | Vietnam DMC",
+      role: "Digital Marketing Supervisor",
+      period: "July 2020 - December 2022",
+      location: "Ho Chi Minh City Metropolitan Area",
+      summary:
+        "Managed multi-channel digital marketing strategy, content operations, analytics, and platform optimization for sustained visibility and engagement.",
+      bullets: [
+        "Helped the business organically reach 23947% more people than its audience on Facebook and 12510% more on Instagram.",
+        "Maintained above-average engagement across Instagram, Facebook, and LinkedIn.",
+        "Built and executed social media strategy across key brand channels.",
+        "Created content for social, blogs, websites, and digital platforms aligned to brand and communication strategy.",
+        "Tracked and reported website traffic, blog traffic, SEO performance, and social metrics.",
+        "Managed day-to-day production, campaign schedules, and budgets.",
+        "Optimized company pages within each platform to increase visibility and performance.",
+      ],
     },
     {
-      title: "Traditional Chinese Learning Product",
-      year: "2025",
-      description:
-        "A Taiwan-focused learning concept for Vietnamese users mastering writing, pronunciation, and practical study pathways.",
-      stack: ["Product Design", "Flutter", "Learning UX"],
-      outcome: "Positioned around bilingual guidance, structured practice, and clear niche differentiation.",
-    },
-  ] satisfies Project[],
-  timeline: [
-    {
-      period: "Now",
-      title: "Building deliberate digital products",
-      description:
-        "Working across independent software projects with an emphasis on interface quality, useful workflows, and production readiness.",
+      company: "Hotel Nikko Saigon",
+      role: "Assistant Sales Manager",
+      period: "November 2020 - October 2021",
+      location: "Vietnam",
+      summary:
+        "Handled client relationship development, new business outreach, and hospitality sales conversations for conference and event demand.",
+      bullets: [
+        "Maintained existing client relationships while developing new potential accounts.",
+        "Reached out proactively to organizations and companies requiring rooms or meeting space.",
+        "Conducted in-person meetings to present value propositions and negotiate future business opportunities.",
+      ],
     },
     {
-      period: "Recent",
-      title: "Expanding into multi-domain product work",
-      description:
-        "Explored finance, travel, education, and language-learning experiences while refining both technical delivery and product framing.",
+      company: "Yokozuna Express",
+      role: "Supervisor",
+      period: "August 2015 - May 2017",
+      location: "Melbourne, Australia",
+      summary:
+        "Early operational leadership experience in a fast-moving service environment.",
+      bullets: [],
     },
     {
-      period: "Ongoing",
-      title: "Sharpening execution and design taste",
-      description:
-        "Improving the craft of turning ideas into coherent user-facing products with cleaner structure and stronger visual identity.",
+      company: "National Kaohsiung University of Hospitality and Tourism",
+      role: "English and Chinese Tour Guide",
+      period: "May 2010 - June 2013",
+      location: "Kaohsiung City, Taiwan",
+      summary:
+        "Guided visitors on campus and across Kaohsiung city in multilingual settings.",
+      bullets: [
+        "Gave English and Chinese tours to visitors on campus and in Kaohsiung city.",
+      ],
     },
-  ] satisfies TimelineItem[],
+  ] satisfies ExperienceItem[],
+  education: [
+    {
+      institution: "VNUHCM - University of Science",
+      credential: "Certificate, Machine Learning and Data Science",
+      period: "April 2024 - August 2025",
+    },
+    {
+      institution: "National Kaohsiung University of Hospitality and Tourism",
+      credential: "Bachelor's Degree, Tourism",
+      period: "2009 - 2013",
+    },
+    {
+      institution: "University of Waikato",
+      credential: "Individual Paper Credit, Tourism and Travel Services Management, Spanish, Public Relations",
+      period: "2011 - 2012",
+    },
+  ] satisfies EducationItem[],
   contacts: [
     { label: "Email", href: "mailto:ssyan110@gmail.com" },
-    { label: "GitHub", href: "https://github.com/ssyan110" },
+    { label: "Call", href: "tel:+84582414660" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/adam-yan-7716b84b" },
+    { label: "Resume PDF", href: "/adam-yan-profile.pdf" },
   ] satisfies ContactLink[],
 } as const;

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shih Siang Yan | Product-Focused Software Engineer",
+  title: "Adam Yan | AI Transformation Lead",
   description:
-    "Professional landing page for Shih Siang Yan, showcasing product engineering work, modern frontend craft, and selected projects.",
+    "Live resume for Adam Yan, AI Transformation Lead focused on machine learning, data science, digital marketing, and business transformation.",
 };
 
 export default function RootLayout({

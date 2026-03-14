@@ -5,7 +5,7 @@ export function SiteHeader() {
     <header className="site-header glass-panel">
       <div className="brand-lockup">
         <div className="brand-mark" aria-hidden="true">
-          SY
+          AY
         </div>
         <div>
           <p>{profile.name}</p>
@@ -13,9 +13,9 @@ export function SiteHeader() {
         </div>
       </div>
       <nav className="top-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#focus">Focus</a>
-        <a href="#story">Story</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>

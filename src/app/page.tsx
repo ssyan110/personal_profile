@@ -11,18 +11,18 @@ export default function Home() {
 
       <section className="hero glass-panel">
         <div className="hero-copy">
-          <span className="eyebrow">Apple-inspired liquid glass aesthetic</span>
+          <span className="eyebrow">Live Resume</span>
           <h1>
-            Modern software products with a clean technical core and a premium,
-            deliberate surface.
+            AI transformation, machine learning, and growth strategy with
+            business-level execution.
           </h1>
           <p>{profile.intro}</p>
           <div className="hero-actions">
-            <a className="primary-action" href="#contact">
-              Start a conversation
+            <a className="primary-action" href="/adam-yan-profile.pdf" target="_blank" rel="noreferrer">
+              Download resume
             </a>
-            <a className="secondary-action" href="#work">
-              View selected work
+            <a className="secondary-action" href="#experience">
+              Explore experience
             </a>
           </div>
         </div>
@@ -38,6 +38,10 @@ export default function Home() {
               <div>
                 <dt>Based in</dt>
                 <dd>{profile.location}</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>{profile.phone}</dd>
               </div>
               <div>
                 <dt>Email</dt>
@@ -58,72 +62,119 @@ export default function Home() {
       </section>
 
       <SectionShell
-        eyebrow="Selected Work"
-        title="Projects built around clarity, utility, and strong presentation."
+        eyebrow="Profile Summary"
+        title="A hybrid background spanning AI delivery, data science, and audience growth."
         description={profile.summary}
       >
-        <div id="work" className="project-grid">
-          {profile.projects.map((project) => (
-            <article key={project.title} className="glass-panel project-card">
-              <div className="project-heading">
-                <span>{project.year}</span>
-                <h3>{project.title}</h3>
-              </div>
-              <p>{project.description}</p>
-              <ul className="tag-list" aria-label={`${project.title} stack`}>
-                {project.stack.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="project-outcome">{project.outcome}</p>
-              {project.href ? (
-                <a href={project.href} target="_blank" rel="noreferrer">
-                  Open repository
-                </a>
-              ) : (
-                <span className="muted-link">Private or local project</span>
-              )}
-            </article>
-          ))}
-        </div>
-      </SectionShell>
-
-      <SectionShell
-        eyebrow="Core Focus"
-        title="A professional profile that combines technical delivery with product taste."
-      >
-        <div id="focus" className="focus-grid">
-          <div className="glass-panel narrative-card">
-            <h3>What I optimize for</h3>
+        <div className="focus-grid">
+          <div className="glass-panel narrative-card animated-card">
+            <h3>What I bring</h3>
             <p>{profile.summary}</p>
             <ul className="highlight-list">
-              {profile.highlights.map((item) => (
+              {profile.coreFocus.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
 
-          <div className="capability-column">
-            {profile.capabilities.map((capability) => (
-              <article key={capability.title} className="glass-panel capability-card">
-                <h3>{capability.title}</h3>
-                <p>{capability.description}</p>
-              </article>
-            ))}
+          <div className="glass-panel narrative-card animated-card achievement-card">
+            <h3>Publication</h3>
+            <p>{profile.publication}</p>
+            <div className="callout-block">
+              <span>Career direction</span>
+              <p>
+                Strongly positioned at the intersection of AI implementation,
+                marketing intelligence, stakeholder management, and digital growth.
+              </p>
+            </div>
           </div>
         </div>
       </SectionShell>
 
       <SectionShell
-        eyebrow="Professional Story"
-        title="Recent direction and working rhythm."
+        eyebrow="Experience"
+        title="Expandable role history with direct responsibilities and measurable outcomes."
       >
-        <div id="story" className="timeline">
-          {profile.timeline.map((item) => (
-            <article key={item.title} className="glass-panel timeline-card">
+        <div id="experience" className="accordion-stack">
+          {profile.experiences.map((experience, index) => (
+            <details
+              key={`${experience.company}-${experience.role}`}
+              className="glass-panel resume-accordion"
+              open={index === 0}
+            >
+              <summary>
+                <div className="accordion-heading">
+                  <span>{experience.period}</span>
+                  <h3>{experience.role}</h3>
+                  <p>{experience.company}</p>
+                </div>
+                <div className="accordion-meta">
+                  <strong>{experience.location}</strong>
+                  <em>View details</em>
+                </div>
+              </summary>
+              <div className="accordion-body">
+                <p>{experience.summary}</p>
+                {experience.bullets.length ? (
+                  <ul className="resume-list">
+                    {experience.bullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </details>
+          ))}
+        </div>
+      </SectionShell>
+
+      <SectionShell
+        eyebrow="Skills & Credentials"
+        title="Core strengths, working languages, and formal learning."
+      >
+        <div id="skills" className="skills-layout">
+          <article className="glass-panel skill-card animated-card">
+            <span>Top skills</span>
+            <h3>Technical and strategic toolkit</h3>
+            <ul className="tag-list">
+              {profile.topSkills.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="glass-panel skill-card animated-card">
+            <span>Languages</span>
+            <h3>Cross-cultural communication range</h3>
+            <ul className="resume-list compact-list">
+              {profile.languages.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="glass-panel skill-card animated-card">
+            <span>Certifications</span>
+            <h3>Recent technical upskilling</h3>
+            <ul className="resume-list compact-list">
+              {profile.certifications.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </SectionShell>
+
+      <SectionShell
+        eyebrow="Education"
+        title="Academic background supporting the current transition into AI and data science."
+      >
+        <div id="education" className="timeline">
+          {profile.education.map((item) => (
+            <article key={`${item.institution}-${item.period}`} className="glass-panel timeline-card">
               <span>{item.period}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <h3>{item.institution}</h3>
+              <p>{item.credential}</p>
             </article>
           ))}
         </div>
@@ -137,8 +188,8 @@ export default function Home() {
           <div>
             <h3>{profile.name}</h3>
             <p>
-              If you want a clean, modern web presence or a product interface with
-              stronger visual and structural discipline, reach out directly.
+              For AI strategy, machine learning delivery, marketing transformation,
+              or data-driven growth conversations, reach out directly.
             </p>
           </div>
           <div className="contact-links">
